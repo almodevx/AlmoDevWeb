@@ -48,7 +48,14 @@ const translations = {
     dfFeat6: "🌐 Español / Inglés",
     dfOpen: "Ir a DriverFlow →",
     contactTitle: "¿Tienes un proyecto o quieres probar nuestras apps?",
-    contactSub: "Escríbenos directamente y conversemos sobre tu idea o solicita acceso a DriverFlow.",
+    contactSub: "Envíanos un mensaje o agenda una cita seleccionando fecha y hora.",
+    lblName: "Nombre completo",
+    lblEmail: "Correo electrónico",
+    lblPhone: "Teléfono",
+    lblDate: "Fecha de cita",
+    lblTime: "Hora de cita",
+    lblMsg: "Mensaje",
+    btnSendContact: "Enviar mensaje / Agendar cita",
     footerTag: "Desarrolla tus ideas"
   },
   en: {
@@ -82,7 +89,14 @@ const translations = {
     dfFeat6: "🌐 English / Spanish",
     dfOpen: "Open DriverFlow →",
     contactTitle: "Have a project or want to try our apps?",
-    contactSub: "Write to us directly to discuss your idea or request access to DriverFlow.",
+    contactSub: "Send us a message or schedule an appointment by choosing a date and time.",
+    lblName: "Full name",
+    lblEmail: "Email address",
+    lblPhone: "Phone",
+    lblDate: "Appointment date",
+    lblTime: "Appointment time",
+    lblMsg: "Message",
+    btnSendContact: "Send message / Book appointment",
     footerTag: "Build your ideas"
   }
 };
@@ -98,4 +112,61 @@ langBtn.addEventListener("click", () => {
     const key = el.getAttribute("data-i18n");
     if (dict[key]) el.textContent = dict[key];
   });
+});
+
+const contactForm = document.getElementById("contactForm");
+const contactAlert = document.getElementById("contactAlert");
+const contactSubmitBtn = document.getElementById("contactSubmitBtn");
+
+contactForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  contactAlert.style.display = "none";
+  contactAlert.className = "form-alert";
+
+  const name = document.getElementById("cName").value.trim();
+  const email = document.getElementById("cEmail").value.trim();
+  const phone = document.getElementById("cPhone").value.trim();
+  const appointmentDate = document.getElementById("cDate").value;
+  const appointmentTime = document.getElementById("cTime").value;
+  const message = document.getElementById("cMsg").value.trim();
+
+  if (!name || !email || !message) {
+    contactAlert.textContent = currentLang === "es"
+      ? "Por favor completa nombre, correo y mensaje."
+      : "Please fill in name, email, and message.";
+    contactAlert.classList.add("error");
+    contactAlert.style.display = "block";
+    return;
+  }
+
+  contactSubmitBtn.disabled = true;
+  contactSubmitBtn.textContent = currentLang === "es" ? "Enviando..." : "Sending...";
+
+  try {
+    const resp = await fetch("https://ca-driverflow-api.proudplant-ada2ea12.eastus2.azurecontainerapps.io/api/public/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, phone, appointmentDate, appointmentTime, message })
+    });
+
+    if (resp.ok) {
+      contactAlert.textContent = currentLang === "es"
+        ? "¡Mensaje enviado! Te responderemos pronto a tu correo."
+        : "Message sent! We will reply to your email shortly.";
+      contactAlert.classList.add("success");
+      contactAlert.style.display = "block";
+      contactForm.reset();
+    } else {
+      throw new Error("Request failed");
+    }
+  } catch {
+    contactAlert.textContent = currentLang === "es"
+      ? "No se pudo enviar en este momento. Intenta nuevamente en unos segundos."
+      : "Could not send right now. Please try again in a few seconds.";
+    contactAlert.classList.add("error");
+    contactAlert.style.display = "block";
+  } finally {
+    contactSubmitBtn.disabled = false;
+    contactSubmitBtn.textContent = translations[currentLang].btnSendContact;
+  }
 });

@@ -125,14 +125,50 @@
     <!-- CONTACTO -->
     <section id="contacto" class="section">
       <div class="container">
-        <div class="contact-box">
-          <div>
+        <div class="contact-card">
+          <div class="contact-header">
             <h2 data-i18n="contactTitle">¿Tienes un proyecto o quieres probar nuestras apps?</h2>
-            <p data-i18n="contactSub">Escríbenos directamente y conversemos sobre tu idea o solicita acceso a DriverFlow.</p>
+            <p data-i18n="contactSub">Envíanos un mensaje o agenda una cita seleccionando fecha y hora.</p>
           </div>
-          <div class="contact-actions">
-            <a href="mailto:almodevx@gmail.com" class="btn-primary">almodevx@gmail.com</a>
-          </div>
+
+          <div id="contactAlert" class="form-alert" style="display:none;"></div>
+
+          <form id="contactForm" class="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="cName" data-i18n="lblName">Nombre completo</label>
+                <input id="cName" type="text" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cEmail" data-i18n="lblEmail">Correo electrónico</label>
+                <input id="cEmail" type="email" class="form-control" required />
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="cPhone" data-i18n="lblPhone">Teléfono</label>
+                <input id="cPhone" type="tel" class="form-control" placeholder="000-000-0000" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cDate" data-i18n="lblDate">Fecha de cita</label>
+                <input id="cDate" type="date" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cTime" data-i18n="lblTime">Hora de cita</label>
+                <input id="cTime" type="time" class="form-control" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cMsg" data-i18n="lblMsg">Mensaje</label>
+              <textarea id="cMsg" rows="3" class="form-control" required></textarea>
+            </div>
+
+            <button id="contactSubmitBtn" type="submit" class="btn-primary btn-full" data-i18n="btnSendContact">
+              Enviar mensaje / Agendar cita
+            </button>
+          </form>
         </div>
       </div>
     </section>
