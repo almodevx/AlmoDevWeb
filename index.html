@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlmoDev — Desarrolla tus ideas</title>
+  <link rel="icon" type="image/svg+xml" href="assets/almodev-icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" data-tab="inicio">
+        <img src="assets/almodev-icon.svg" alt="AlmoDev" class="brand-icon" />
+        <span class="brand-text">Almo<span>Dev</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio" class="nav-item active" data-tab="inicio" data-i18n="navHome">Inicio</a>
+        <a href="#servicios" class="nav-item" data-tab="servicios" data-i18n="navServices">Servicios</a>
+        <a href="#aplicaciones" class="nav-item" data-tab="aplicaciones" data-i18n="navApps">Aplicaciones</a>
+        <a href="#contacto" class="nav-item" data-tab="contacto" data-i18n="navContact">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="btn-outline btn-sm" type="button">EN</button>
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow" data-i18n="eyebrow">CÓDIGO • SOLUCIONES • FUTURO</div>
+          <h1>
+            <span data-i18n="heroTitle1">Desarrolla tus</span>
+            <span class="gradient-text" data-i18n="heroTitle2">ideas en software real</span>
+          </h1>
+          <p class="hero-desc" data-i18n="heroDesc">
+            En AlmoDev diseñamos y construimos aplicaciones web modernas, APIs en la nube, sistemas de gestión a la medida y soluciones automatizadas pensadas para resolver problemas reales de negocio.
+          </p>
+          <div class="hero-cta">
+            <a href="#aplicaciones" class="btn-primary" data-tab="aplicaciones" data-i18n="ctaApps">Ver Aplicaciones</a>
+            <a href="#contacto" class="btn-outline" data-tab="contacto" data-i18n="ctaContact">Contáctanos</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="logo-showcase">
+            <img src="assets/almodev-logo.png" alt="AlmoDev - Desarrolla tus ideas" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="servicesTitle">¿Qué hacemos en AlmoDev?</h2>
+          <p data-i18n="servicesSub">Soluciones tecnológicas de principio a fin: desde la idea y el diseño hasta producción en la nube.</p>
+        </div>
+
+        <div class="cards-3">
+          <article class="card">
+            <div class="card-icon">🌐</div>
+            <h3 data-i18n="srv1Title">Aplicaciones Web & Cloud</h3>
+            <p data-i18n="srv1Desc">Plataformas web rápidas y responsivas con .NET, Blazor, APIs REST seguras y bases de datos en la nube.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">⚙️</div>
+            <h3 data-i18n="srv2Title">Sistemas de Gestión a la Medida</h3>
+            <p data-i18n="srv2Desc">Control de operaciones, inventarios, entregas, gastos, reportes ejecutivos y paneles administrativos.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">☁️</div>
+            <h3 data-i18n="srv3Title">Despliegue y Automatización</h3>
+            <p data-i18n="srv3Desc">Publicación continua en Azure, dominios personalizados con HTTPS, notificaciones por correo y flujos con IA.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- APLICACIONES -->
+    <section id="aplicaciones" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="appsTitle">Aplicaciones</h2>
+          <p data-i18n="appsSub">Productos desarrollados por AlmoDev listos para usar en producción.</p>
+        </div>
+
+        <div class="app-featured-card">
+          <div class="app-logo-box">
+            <img src="assets/driverflow-logo.png" alt="DriverFlow" />
+          </div>
+          <div class="app-info">
+            <div class="app-badge" data-i18n="dfBadge">Aplicación Web en Producción</div>
+            <h3>DriverFlow</h3>
+            <p data-i18n="dfDesc">
+              Sistema de control financiero y operativo para conductores de reparto y distribuidores. Registra tus entregas diarias, controla gastos operativos (combustible, peajes, mantenimiento), concilia liquidaciones semanales, exporta reportes en CSV y visualiza tu ganancia neta real desde el celular o computadora.
+            </p>
+            <div class="feature-pills">
+              <span data-i18n="dfFeat1">📊 Dashboard Financiero</span>
+              <span data-i18n="dfFeat2">📦 Registro de Entregas</span>
+              <span data-i18n="dfFeat3">⛽ Control de Gastos</span>
+              <span data-i18n="dfFeat4">💵 Liquidación Semanal</span>
+              <span data-i18n="dfFeat5">📑 Reportes CSV</span>
+              <span data-i18n="dfFeat6">🌐 Español / Inglés</span>
+            </div>
+            <div class="app-actions">
+              <a href="https://driverflow.almodevx.com" target="_blank" rel="noopener noreferrer" class="btn-primary" data-i18n="dfOpen">
+                Ir a DriverFlow →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2 data-i18n="contactTitle">¿Tienes un proyecto o quieres probar nuestras apps?</h2>
+            <p data-i18n="contactSub">Escríbenos directamente y conversemos sobre tu idea o solicita acceso a DriverFlow.</p>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:almodevx@gmail.com" class="btn-primary">almodevx@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> AlmoDev — <span data-i18n="footerTag">Desarrolla tus ideas</span></span>
+      <span>almodevx.com</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
